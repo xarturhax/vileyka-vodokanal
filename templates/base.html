@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Вилейский водоканал{% endblock %}</title>
+  <link rel="icon" href="{% static 'contour/mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'contour/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'contour/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'contour/portal.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{% url 'home' %}">
+        <img src="{% static 'contour/mark.svg' %}" alt="" width="44" height="44">
+        <span>Вилейский<br>водоканал</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        {% if portal == 'public' %}
+          <a href="{% url 'home' %}#services">Услуги</a>
+          <a href="{% url 'home' %}#notices">Объявления</a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'account' %}">Мой профиль</a>
+          {% endif %}
+        {% else %}
+          <span>Служебный портал</span>
+        {% endif %}
+      </nav>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="link">Выйти</button>
+        </form>
+      {% elif request.resolver_match.url_name != 'login' %}
+        <a class="link" href="{% url 'login' %}">Войти</a>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="wrap">РКУП «Вилейский водоканал»</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Рабочее место · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <p class="label">Рабочее место</p>
+  <h1>Объекты сети</h1>
+  <p>Сотрудник <strong>{{ user.username }}</strong></p>
+  <div class="workspace">
+    <section>
+      <h2>Список объектов</h2>
+      <p>Подтверждённых записей пока нет.</p>
+    </section>
+    <section class="canvas">
+      <h2>Карта сети</h2>
+      <p>Для отображения объектов нужны проверенные координаты.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

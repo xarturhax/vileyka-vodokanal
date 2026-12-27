@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block dark-mode-vars %}{% endblock %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'contour/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'contour/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'contour/directory.css' %}">
+{% endblock %}
+{% block title %}{{ title }} · {{ site_title }}{% endblock %}
+{% block branding %}
+  <a href="{% url 'admin:index' %}">
+    <img alt="" width="34" height="34" src="{% static 'contour/mark.svg' %}">
+    {{ site_header }}
+  </a>
+{% endblock %}
+{% block userlinks %}
+  <form id="logout-form" method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Выйти</button>
+  </form>
+{% endblock %}

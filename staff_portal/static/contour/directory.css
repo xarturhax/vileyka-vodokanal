@@ -1,0 +1,33 @@
+:root {
+  --font-family-primary: var(--font-ui);
+  --font-family-monospace: var(--font-code);
+  --primary: var(--color-action);
+  --secondary: var(--color-action);
+  --body-fg: var(--color-text);
+  --header-bg: var(--color-surface);
+  --header-color: var(--color-text);
+  --header-link-color: var(--color-action);
+  --link-fg: var(--color-action);
+  --breadcrumbs-bg: var(--color-action);
+  --breadcrumbs-fg: var(--color-on-action);
+  --hairline-color: var(--color-border);
+  --selected-bg: var(--color-surface-selected);
+}
+
+#header {
+  border-bottom: var(--border-thin) solid var(--color-border);
+}
+
+#header #branding a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lead);
+  font-weight: 650;
+  color: var(--color-text);
+}
+
+#header a:focus-visible, #header button:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}

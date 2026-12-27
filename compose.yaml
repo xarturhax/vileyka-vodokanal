@@ -1,0 +1,74 @@
+x-app: &app
+  build: .
+  image: ${COMPOSE_PROJECT_NAME}-django
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init_env.py}
+      CORE_OWNER_PASSWORD: ${CORE_OWNER_PASSWORD:?Required}
+      CITIZENS_OWNER_PASSWORD: ${CITIZENS_OWNER_PASSWORD:?Required}
+      STAFF_WEB_PASSWORD: ${STAFF_WEB_PASSWORD:?Required}
+      PUBLIC_WEB_PASSWORD: ${PUBLIC_WEB_PASSWORD:?Required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    networks: [staff_net, public_net]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+
+  migrate-staff:
+    <<: *app
+    networks: [staff_net]
+    command: ["python", "manage.py", "setup_portal"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.staff
+      OWNER_PASSWORD: ${CORE_OWNER_PASSWORD:?Required}
+
+  migrate-public:
+    <<: *app
+    networks: [public_net]
+    command: ["python", "manage.py", "setup_portal"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.public
+      OWNER_PASSWORD: ${CITIZENS_OWNER_PASSWORD:?Required}
+
+  staff:
+    <<: *app
+    depends_on:
+      migrate-staff:
+        condition: service_completed_successfully
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.staff
+      WEB_PASSWORD: ${STAFF_WEB_PASSWORD:?Required}
+      DJANGO_SECRET_KEY: ${STAFF_SECRET_KEY:?Required}
+      LOCAL_HTTP: "1"
+    ports: ["127.0.0.1:8001:8000"]
+    networks: [staff_net]
+
+  public:
+    <<: *app
+    depends_on:
+      migrate-public:
+        condition: service_completed_successfully
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.public
+      WEB_PASSWORD: ${PUBLIC_WEB_PASSWORD:?Required}
+      DJANGO_SECRET_KEY: ${PUBLIC_SECRET_KEY:?Required}
+      LOCAL_HTTP: "1"
+    ports: ["127.0.0.1:8002:8000"]
+    networks: [public_net]
+
+volumes:
+  pgdata:
+
+networks:
+  staff_net:
+  public_net:

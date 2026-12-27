@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Вход · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="wrap split auth">
+  <div>
+    <p class="label">Вилейский водоканал</p>
+    <h1>{% if portal == "staff" %}Вход для сотрудников{% else %}Вход для жителей{% endif %}</h1>
+    <form method="post" class="login">
+      {% csrf_token %}
+      {% if form.errors %}
+        <p id="error" role="alert">Войти не удалось. Проверьте логин, пароль и выбранный портал.</p>
+      {% endif %}
+      <label for="username">Логин</label>
+      <input id="username" name="username" value="{{ form.username.value|default_if_none:'' }}"
+             maxlength="150" autocomplete="username" required {% if form.errors %}aria-describedby="error"{% endif %}>
+      <label for="password">Пароль</label>
+      <input id="password" type="password" name="password" autocomplete="current-password"
+             required {% if form.errors %}aria-describedby="error"{% endif %}>
+      <button class="primary">Войти <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+  <img class="city" src="{% static 'contour/city.svg' %}" alt="">
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Жителям · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="band">
+  <div class="wrap split">
+    <div>
+      <p class="label">Вилейка</p>
+      <h1>Отключения воды<br>по адресу</h1>
+      <p>Сведения по адресам пока не опубликованы. Проверьте объявления о работах на сети.</p>
+      <a class="primary" href="#notices">К объявлениям <span aria-hidden="true">↓</span></a>
+    </div>
+    <img class="city" src="{% static 'contour/city.svg' %}" alt="">
+  </div>
+</div>
+<div class="wrap split topics">
+  <section id="services" tabindex="-1">
+    <h2>Услуги</h2>
+    <p>Памятки по водоснабжению и водоотведению пока не опубликованы.</p>
+  </section>
+  <section id="notices" tabindex="-1">
+    <h2>Объявления о работах</h2>
+    <p>Опубликованных объявлений пока нет. Отключения возможны и при отсутствии сообщения.</p>
+  </section>
+</div>
+{% endblock %}

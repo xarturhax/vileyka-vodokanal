@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Мой профиль · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <p class="label">Портал для жителей</p>
+  <h1>Мой профиль</h1>
+  <p>Логин <strong>{{ user.username }}</strong></p>
+  <a href="{% url 'home' %}#notices">Объявления о работах</a>
+</div>
+{% endblock %}
