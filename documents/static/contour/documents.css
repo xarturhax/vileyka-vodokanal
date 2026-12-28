@@ -99,3 +99,23 @@
   .archive tbody th a { display: block; padding-block: var(--space-1); font-size: var(--text-body); }
   .archive tbody td:last-child { color: var(--color-text-muted); }
 }
+
+.archive .find-doc { max-width: 100%; padding: 18px 22px; background: var(--color-surface-selected); }
+.find-row input { background: var(--color-surface); }
+.archive .find-row { max-width: 54rem; }
+.desk aside h2 { display: flex; align-items: center; gap: 10px; }
+.desk aside h2 .icon { color: var(--color-action); }
+.archive .upload input { min-height: 48px; }
+.archive .upload .primary { width: 100%; }
+.archive .vacant { padding-block: 36px; }
+.archive .vacant h2 { font-size: var(--text-body); }
+.archive tbody a, .matches .source a { text-decoration: none; font-weight: 550; }
+.archive tbody a:hover, .matches .source a:hover { text-decoration: underline; }
+.archive thead { background: var(--color-surface-muted); }
+.archive thead th:first-child { padding-left: 10px; }
+.archive thead th:last-child { padding-right: 10px; }
+.archive .matches .match-kind { color: var(--color-action); }
+.fragment:target { box-shadow: inset 3px 0 var(--color-action); padding-left: 12px; }
+@media (max-width: 760px) {
+  .archive .find-doc { padding: 14px; }
+}

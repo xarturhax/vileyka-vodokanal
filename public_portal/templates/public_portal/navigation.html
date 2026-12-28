@@ -1,0 +1,31 @@
+{% load static %}
+{% with page=request.resolver_match.url_name %}
+<nav aria-label="Основная навигация">
+  <a href="{% url 'services' %}" {% if page == 'services' %}aria-current="page"{% endif %}>Услуги</a>
+  <a href="{% url 'notices' %}" {% if page == 'notices' %}aria-current="page"{% endif %}>Объявления</a>
+  <button type="button" data-open="site-search" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#search"/></svg>Поиск</button>
+</nav>
+<button type="button" class="link ask" data-open="questions" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#ai"/></svg>Задать вопрос</button>
+{% if user.is_authenticated %}
+  <a class="account-link" href="{% url 'account' %}" {% if page == 'account' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#user"/></svg>Личный кабинет</a>
+{% endif %}
+{% endwith %}
+<dialog id="questions" aria-labelledby="question-title">
+  <div class="row"><h2 id="question-title">Задать вопрос</h2>{% include "close.html" %}</div>
+  <p class="state">Справочная в разработке</p>
+  <p>Задать вопрос онлайн пока нельзя. Выберите тему в каталоге или посмотрите объявления о работах.</p>
+  <a class="primary" href="{% url 'services' %}">Перейти к услугам <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+  <a class="action" href="{% url 'notices' %}">Объявления о работах</a>
+</dialog>
+<dialog id="site-search" aria-labelledby="search-title">
+  <div class="row"><h2 id="search-title">Поиск по разделам</h2>{% include "close.html" %}</div>
+  <input autofocus type="search" class="field" placeholder="Например, счётчик" aria-label="Найти раздел">
+  <div class="routes">
+    <a href="{% url 'home' %}#address">Отключения воды по адресу</a>
+    <a href="{% url 'notices' %}">Объявления о работах на сети</a>
+    <a href="{% url 'services' %}">Каталог услуг</a>
+    {% include "public_portal/topics.html" %}
+    <a href="{% url 'account' %}">Личный кабинет</a>
+  </div>
+  <p role="status"></p>
+</dialog>

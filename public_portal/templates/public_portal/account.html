@@ -1,10 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Мой профиль · Вилейский водоканал{% endblock %}
+{% load static %}
+{% block title %}Личный кабинет · Вилейский водоканал{% endblock %}
 {% block content %}
-<div class="wrap page">
-  <p class="label">Портал для жителей</p>
-  <h1>Мой профиль</h1>
-  <p>Логин <strong>{{ user.username }}</strong></p>
-  <a href="{% url 'home' %}#notices">Объявления о работах</a>
+<div class="wrap page reading">
+  <a class="crumb" href="{% url 'home' %}">Жителям</a>
+  <h1>Личный кабинет</h1>
+  <h2>Мой профиль</h2>
+  <dl>
+    <dt>Логин</dt><dd>{{ user.username }}</dd>
+    {% if user.get_full_name %}<dt>Имя</dt><dd>{{ user.get_full_name }}</dd>{% endif %}
+    <dt>Роль</dt><dd>Житель</dd>
+  </dl>
+  <h2>Быстрый доступ</h2>
+  <div class="routes">
+    <a href="{% url 'home' %}#address"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#pin"/></svg>Отключения по адресу <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+    <a href="{% url 'notices' %}"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#work"/></svg>Объявления о работах <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+    <a href="{% url 'services' %}"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#book"/></svg>Каталог услуг <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+  </div>
 </div>
 {% endblock %}

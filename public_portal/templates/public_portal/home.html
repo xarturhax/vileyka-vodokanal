@@ -6,21 +6,29 @@
   <div class="wrap split">
     <div>
       <p class="label">Вилейка</p>
-      <h1>Отключения воды<br>по адресу</h1>
-      <p>Сведения по адресам пока не опубликованы. Проверьте объявления о работах на сети.</p>
-      <a class="primary" href="#notices">К объявлениям <span aria-hidden="true">↓</span></a>
+      <h1>Есть ли отключения<br>по вашему адресу?</h1>
+      <form class="address" id="address" tabindex="-1" autocomplete="off">
+        <label for="street">Улица и номер дома</label>
+        <div class="address-bar">
+          <div class="street"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#pin"/></svg><input required id="street" type="search" maxlength="160" placeholder="Введите адрес" aria-describedby="availability"></div>
+          <button type="submit" class="primary">Проверить <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></button>
+        </div>
+        <p id="availability">Адресные сведения пока не опубликованы.</p>
+        <div role="status" id="answer"></div>
+      </form>
+      <a class="action" href="{% url 'notices' %}">К объявлениям <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
     </div>
     <img class="city" src="{% static 'contour/city.svg' %}" alt="">
   </div>
 </div>
 <div class="wrap split topics">
   <section id="services" tabindex="-1">
-    <h2>Услуги</h2>
-    <p>Памятки по водоснабжению и водоотведению пока не опубликованы.</p>
+    <div class="row"><h2>Услуги</h2><a class="action" href="{% url 'services' %}">Все услуги <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a></div>
+    <div class="routes">{% include "public_portal/topics.html" %}</div>
   </section>
   <section id="notices" tabindex="-1">
-    <h2>Объявления о работах</h2>
-    <p>Опубликованных объявлений пока нет. Отключения возможны и при отсутствии сообщения.</p>
+    <div class="row"><h2>Работы на сети</h2><a class="action" href="{% url 'notices' %}">Все объявления <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a></div>
+    {% include "public_portal/notice_state.html" %}
   </section>
 </div>
 {% endblock %}

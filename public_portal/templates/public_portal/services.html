@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Каталог услуг · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="wrap page reading">
+  <a class="crumb" href="{% url 'home' %}">Жителям</a>
+  <h1>Каталог услуг</h1>
+  <p>Выберите тему. Памятки и условия обращения ещё не опубликованы.</p>
+  <details id="connection">
+    <summary><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#pump"/></svg>Подключение к водопроводу <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#down"/></svg></summary>
+    <p>Инструкции по подаче заявления и перечня документов пока нет.</p>
+  </details>
+  <details id="meter">
+    <summary><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#meter"/></svg>Поверка счётчика воды <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#down"/></svg></summary>
+    <p>Сведения о сроках поверки и записи на неё пока недоступны.</p>
+  </details>
+  <details id="sewer">
+    <summary><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#flow"/></svg>Подключение к канализации <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#down"/></svg></summary>
+    <p>Порядок подключения и список необходимых документов пока не опубликованы.</p>
+  </details>
+  <details id="leak">
+    <summary><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#drop"/></svg>Утечка воды <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#down"/></svg></summary>
+    <p>Приём сообщений об утечках на сайте пока недоступен.</p>
+  </details>
+  <a class="action" href="{% url 'notices' %}">Объявления о работах <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+</div>
+{% endblock %}

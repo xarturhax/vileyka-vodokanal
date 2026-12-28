@@ -1,4 +1,5 @@
 {% extends "documents/layout.html" %}
+{% load static %}
 {% block title %}Мои документы · Вилейский водоканал{% endblock %}
 {% block archive %}
   <p class="label">Рабочее место / Архив</p>
@@ -24,9 +25,14 @@
         </table>
         {% include "documents/pages.html" %}
       {% else %}
-        <p>Пока нет документов. Загрузите файл, чтобы просмотреть текст и сохранить оригинал.</p>
+        <div class="vacant">
+          <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#docs"/></svg>
+          <h2>Пока нет документов</h2>
+          <p>Загрузите файл, чтобы открыть текст и искать по нему. Оригинал сохранится в вашем архиве.</p>
+          <a class="action" href="#file">Выбрать первый файл</a>
+        </div>
       {% endif %}
     </section>
-    <aside><h2>Новый документ</h2>{% include "documents/upload.html" %}</aside>
+    <aside><h2><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#upload"/></svg>Новый документ</h2>{% include "documents/upload.html" %}</aside>
   </div>
 {% endblock %}

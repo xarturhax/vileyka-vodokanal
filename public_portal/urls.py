@@ -10,6 +10,14 @@ from . import views
 urlpatterns = [
     path("", include("accounts.urls")),
     path("", TemplateView.as_view(template_name="public_portal/home.html"), name="home"),
+    path(
+        "services/",
+        TemplateView.as_view(template_name="public_portal/services.html"),
+        name="services",
+    ),
+    path(
+        "notices/", TemplateView.as_view(template_name="public_portal/notices.html"), name="notices"
+    ),
     path("account/", views.account, name="account"),
 ]
 

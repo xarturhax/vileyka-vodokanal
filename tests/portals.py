@@ -90,6 +90,49 @@ class PortalTests(unittest.TestCase):
                     resolve(url)
                 self.assertEqual(self.client.get(url).status_code, 404)
 
+    def test_workspace_routes(self):
+        for url in ("/objects/", "/works/", "/works/?view=history"):
+            self.assertEqual(self.client.get(url).status_code, 302 if STAFF else 404)
+        if not STAFF:
+            self.assertEqual(self.client.get("/static/contour/workspace.js").status_code, 404)
+            return
+        self.sign_in()
+        for url, title in (
+            ("/", "Карта сети"),
+            ("/objects/", "Реестр объектов"),
+            ("/works/", "План работ"),
+            ("/works/?view=history", "Результат"),
+            ("/documents/", "Мои документы"),
+        ):
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200)
+            html = response.content.decode()
+            self.assertIn(title, html)
+            self.assertIn('id="assistant"', html)
+            self.assertIn('aria-current="page"', html)
+            self.assertNotIn("Задать вопрос", html)
+        self.sign_in("unassigned")
+        self.assertEqual(self.client.get("/objects/").status_code, 403)
+
+    def test_resident_navigation(self):
+        for url, title in (("/services/", "Каталог услуг"), ("/notices/", "Объявления о работах")):
+            response = self.client.get(url)
+            if STAFF:
+                self.assertEqual(response.status_code, 404)
+                continue
+            self.assertEqual(response.status_code, 200)
+            html = response.content.decode()
+            self.assertIn(title, html)
+            self.assertIn('id="site-search"', html)
+            self.assertIn("Задать вопрос", html)
+            self.assertNotIn("/documents/", html)
+        if not STAFF:
+            html = self.client.get("/").content.decode()
+            self.assertIn('id="street"', html)
+            self.assertNotIn('name="street"', html)
+            self.sign_in()
+            self.assertIn("Личный кабинет", self.client.get("/account/").content.decode())
+
     def test_directory_boundary(self):
         if not STAFF:
             self.sign_in()

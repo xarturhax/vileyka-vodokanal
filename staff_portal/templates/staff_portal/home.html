@@ -1,19 +1,43 @@
 {% extends "base.html" %}
-{% block title %}Рабочее место · Вилейский водоканал{% endblock %}
+{% load static %}
+{% block title %}Карта сети · Вилейский водоканал{% endblock %}
 {% block content %}
-<div class="wrap page">
-  <p class="label">Рабочее место</p>
-  <h1>Объекты сети</h1>
-  <p>Сотрудник <strong>{{ user.username }}</strong></p>
-  <div class="workspace">
-    <section>
-      <h2>Список объектов</h2>
-      <p>Подтверждённых записей пока нет.</p>
-    </section>
-    <section class="canvas">
-      <h2>Карта сети</h2>
-      <p>Для отображения объектов нужны проверенные координаты.</p>
-    </section>
-  </div>
+<div class="workspace">
+  <section class="sidebar">
+    <div class="row"><h1>Объекты сети <span class="number">0</span></h1></div>
+    {% include "staff_portal/filters.html" %}
+    <div class="vacant">
+      <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#objects"/></svg>
+      <h2>Список пока пуст</h2>
+      <p>Здесь появятся объекты из реестра. Для показа на карте нужны проверенные координаты.</p>
+      <a class="action" href="{% url 'objects' %}">Открыть реестр <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+    </div>
+    <a class="action related" href="{% url 'documents:archive' %}"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#docs"/></svg>Поиск по документам <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+  </section>
+  <section class="map" aria-labelledby="map-title">
+    <div class="drawing" aria-hidden="true"></div>
+    <details class="layers">
+      <summary><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#layers"/></svg>Слои <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#down"/></svg></summary>
+      <label><input id="grid" type="checkbox" checked>Сетка</label>
+      <label><input id="pattern" type="checkbox" checked>Фоновый рисунок</label>
+      <p>Слои сети пока недоступны.</p>
+    </details>
+    <div class="zoom" role="group" aria-label="Масштаб подложки">
+      <button class="square" type="button" aria-label="Увеличить" title="Увеличить" data-zoom="1"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#plus"/></svg></button>
+      <button class="square" type="button" aria-label="Уменьшить" title="Уменьшить" data-zoom="-1"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#minus"/></svg></button>
+      <button class="square" type="button" aria-label="Исходный масштаб" title="Исходный масштаб" data-zoom="0"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#target"/></svg></button>
+    </div>
+    <div class="map-note">
+      <svg class="map-sign" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path fill="white" d="M6 48 34 36 66 44 94 32 94 61 66 73 34 65 6 77Z"/>
+        <path d="M34 36V65M66 44V73M7 64 34 53 66 63 94 50" stroke-dasharray="4 4"/>
+        <path fill="currentColor" d="M50 54Q31 34 31 23a19 19 0 0 1 38 0Q69 34 50 54"/>
+        <circle cx="50" cy="23" r="7" fill="white"/>
+      </svg>
+      <h2 id="map-title">Карта сети</h2>
+      <p>Данные о расположении объектов пока не загружены.</p>
+    </div>
+    <div class="map-meta"><span>Условный фон без геоданных</span><output aria-label="Масштаб">100%</output></div>
+  </section>
 </div>
 {% endblock %}

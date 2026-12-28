@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Работы · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="wrap page register">
+  <h1>Работы на сети</h1>
+  <nav class="tabs" aria-label="Разделы работ">
+    <a href="{% url 'works' %}" {% if request.GET.view != 'history' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#work"/></svg>План работ</a>
+    <a href="?view=history" {% if request.GET.view == 'history' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#clock"/></svg>История обслуживания</a>
+  </nav>
+  <form class="filters" role="search" aria-label="Поиск работ" autocomplete="off">
+    <label class="lookup"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#search"/></svg><input class="field" type="search" aria-label="Найти работу" placeholder="Объект или работа"></label>
+    <label class="date">Дата<input class="field" type="date"></label>
+    <button class="link" type="reset">Сбросить</button>
+    <span role="status"></span>
+  </form>
+  <div class="scroll" tabindex="0" role="region" aria-label="Таблица работ">
+    <table>
+      <thead><tr><th>Дата</th><th>Объект</th><th>Работа</th>
+        {% if request.GET.view == 'history' %}<th>Результат</th>{% else %}<th>Статус</th>{% endif %}
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="vacant">
+    {% if request.GET.view == 'history' %}
+      <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#clock"/></svg><h2>История пока пуста</h2><p>Здесь появятся сведения о выполненных работах и их результатах.</p>
+    {% else %}
+      <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#work"/></svg><h2>План ещё не загружен</h2><p>Здесь появятся сроки и задачи по обслуживанию объектов.</p>
+    {% endif %}
+    <a class="action" href="{% url 'objects' %}">Открыть реестр <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+  </div>
+</div>
+{% endblock %}

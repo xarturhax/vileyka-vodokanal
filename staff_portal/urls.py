@@ -11,7 +11,9 @@ from .admin import site
 
 urlpatterns = [
     path("", include("accounts.urls")),
-    path("", views.home, name="home"),
+    path("", views.workspace, name="home"),
+    path("objects/", views.workspace, {"template": "staff_portal/objects.html"}, name="objects"),
+    path("works/", views.workspace, {"template": "staff_portal/works.html"}, name="works"),
     path("jobs/<uuid:pk>/", job_status, name="job_status"),
     path("documents/search/", results, name="document_search"),
     path("documents/", include("documents.urls")),

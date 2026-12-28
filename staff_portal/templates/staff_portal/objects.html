@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Реестр объектов · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="wrap page register">
+  <div class="row">
+    <h1>Реестр объектов <span class="number">0</span></h1>
+    <a class="action" href="{% url 'home' %}"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#map"/></svg>Карта сети</a>
+  </div>
+  {% include "staff_portal/filters.html" %}
+  <div class="scroll" tabindex="0" role="region" aria-label="Таблица объектов">
+    <table>
+      <thead><tr><th>Код</th><th>Объект</th><th>Адрес</th><th>Статус</th><th>Ближайшая работа</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="vacant"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#objects"/></svg><h2>В реестре пока нет объектов</h2>
+    <p>После сверки с журналами учёта здесь появятся записи. Объекты без координат тоже будут видны в списке.</p>
+    <a class="action" href="{% url 'documents:archive' %}">Перейти к документам <svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#arr"/></svg></a>
+  </div>
+</div>
+{% endblock %}

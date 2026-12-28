@@ -1,0 +1,11 @@
+{% load static %}
+<form class="filters" role="search" aria-label="Поиск объектов" autocomplete="off">
+  <label class="lookup"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#search"/></svg><input class="field" type="search" aria-label="Найти объект" placeholder="Название, код или адрес"></label>
+  <select class="field" aria-label="Наличие координат">
+    <option value="">Все объекты</option>
+    <option value="yes">С координатами</option>
+    <option value="no">Без координат</option>
+  </select>
+  <button type="reset" class="link">Сбросить</button>
+  <span role="status"></span>
+</form>

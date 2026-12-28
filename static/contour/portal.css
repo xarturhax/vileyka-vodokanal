@@ -15,30 +15,12 @@ main { flex: 1; }
 .wrap { width: min(88%, 1340px); margin-inline: auto; }
 a, .link { color: var(--color-action); text-underline-offset: 4px; }
 .skip { position: absolute; left: -100vw; }
-.skip:focus { left: 12px; top: 12px; padding: 12px; background: white; }
+.skip:focus { z-index: 8; left: 12px; top: 12px; padding: 12px; background: white; }
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: var(--focus-offset);
 }
 
-header { border-bottom: var(--border-thin) solid var(--color-border); }
-.bar, nav, .brand, .primary {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-}
-.bar { min-height: 84px; gap: 6vw; }
-.bar a, .link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: none;
-  font-weight: 550;
-}
-.bar nav a, .brand { color: var(--color-text); }
-.bar a:hover, .link:hover { text-decoration: underline; }
-.bar .brand { font-size: 20px; font-weight: 680; line-height: 1; letter-spacing: -.035em; gap: 10px; }
-.bar form, .bar > .link { margin-left: auto; }
 nav span, footer, section p { color: var(--color-text-muted); }
 footer { border-top: 1px solid var(--color-border); padding: 22px 0; font-size: var(--text-compact); }
 
@@ -58,29 +40,9 @@ p { max-width: 46ch; margin-top: var(--space-4); }
 .band { background: var(--color-surface-address); }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; padding-block: 36px; }
 .band h1 { font-size: var(--text-public-title); }
-.band p:not(.label) { font-size: var(--text-lead); }
 .city { display: block; width: 100%; }
-.topics { align-items: start; padding-block: var(--space-12); }
-.topics h2 { font-size: 1.75rem; border-bottom: 1px solid var(--color-border); padding-bottom: 20px; }
 .page { padding-block: var(--space-12); }
 .page > a { display: inline-block; margin-top: var(--space-6); }
-.workspace {
-  display: grid;
-  grid-template-columns: minmax(270px, 28%) 1fr;
-  margin-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
-  min-height: 46vh;
-  font-size: var(--text-compact);
-}
-.workspace section { padding: var(--space-6) var(--space-6) var(--space-6) 0; }
-.workspace .canvas {
-  display: grid;
-  place-content: center;
-  padding: var(--space-6);
-  text-align: center;
-  background: var(--color-surface-address);
-}
-
 button, input { font: inherit; color: inherit; background: transparent; padding: 0; border: 0; }
 button { cursor: pointer; }
 .primary {
@@ -110,15 +72,74 @@ button { cursor: pointer; }
 .login button { width: 100%; }
 [role="alert"] { color: var(--color-status-error); }
 
+[hidden] { display: none !important; }
+.icon { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8;
+  stroke-linejoin: round; stroke-linecap: round; flex-shrink: 0; }
+.muted, small { color: var(--color-text-muted); }
+.row, .bar, .bar nav, .bar a, .bar button, .action, .square, .primary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.row { justify-content: space-between; flex-wrap: wrap; }
+.action, .primary, .square { display: inline-flex; min-height: 44px; }
+.action, .square { text-decoration: none; font-weight: 550; }
+.square { min-width: 44px; justify-content: center; border-radius: var(--radius-control); }
+.square:hover { background: var(--color-surface-selected); }
+.action:hover { text-decoration: underline; }
+header { border-bottom: 1px solid var(--color-border); }
+.bar {
+  min-height: 80px;
+  column-gap: clamp(16px, 2.2vw, 36px);
+  flex-wrap: wrap;
+  font-weight: 550;
+}
+.bar a, .bar button { text-decoration: none; min-height: 44px; }
+.bar nav { align-self: stretch; gap: clamp(16px, 2vw, 32px); }
+.bar nav > * { align-self: stretch; color: var(--color-text); border-block: 3px solid transparent; }
+.bar nav > [aria-current] { border-bottom-color: var(--color-action); }
+.bar .brand {
+  font-size: 19px; color: var(--color-text); font-weight: 680;
+  line-height: 1; letter-spacing: -.035em; margin-right: 1.5vw;
+}
+.bar a:hover, .bar button:hover, .bar [aria-current] { color: var(--color-action); }
+.bar .link:hover { text-decoration: underline; }
+.ask, .bar > .muted { margin-left: auto; }
+.field {
+  padding: 10px 12px;
+  width: 100%; min-width: 0; min-height: 44px;
+  border: 1px solid var(--color-control-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+input::placeholder { color: var(--color-text-muted); }
+dialog {
+  margin: 0 0 0 auto; padding: var(--space-6);
+  width: min(460px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh;
+  border: 0; color: var(--color-text); background: var(--color-surface);
+  font-size: var(--text-body); font-weight: 400;
+}
+dialog::backdrop { background: #10233d55; }
+dialog .row { padding-bottom: 16px; border-bottom: 1px solid var(--color-border); }
+dialog .state { margin-top: 32px; font-weight: 600; color: var(--color-status-warning); }
+.bar dialog a { display: flex; width: fit-content; }
+.bar dialog .primary:hover { color: var(--color-on-action); }
+.bar dialog .action { margin-top: 12px; }
+@media (max-width: 1150px) {
+  .bar { padding-top: 10px; font-size: var(--text-compact); }
+  .bar nav { order: 2; width: 100%; flex-wrap: wrap; gap: 0 22px; }
+}
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 36px); }
-  .bar { flex-wrap: wrap; padding: 12px 0; gap: 6px; }
-  .bar .brand { font-size: 16px; }
+  .bar { column-gap: 12px; }
+  .bar .brand { font-size: 16px; margin-right: 0; }
   .brand img { width: 34px; height: 34px; }
-  nav { order: 2; width: 100%; flex-wrap: wrap; gap: 0 16px; font-size: var(--text-compact); }
-  .split, .workspace { grid-template-columns: 1fr; gap: 24px; }
-  .split { padding-block: var(--space-8); }
+  .bar nav { column-gap: 16px; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px; }
   .auth .city { display: none; }
   .city { max-width: 370px; margin: auto; }
-  .workspace .canvas { min-height: 220px; }
+  .page { padding-block: 26px; }
+  dialog { padding: 16px; }
 }

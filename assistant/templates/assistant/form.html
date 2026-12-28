@@ -1,9 +1,10 @@
+{% load static %}
 <form method="post" action="{% url 'document_search' %}" role="search" class="find-doc">
   {% csrf_token %}
   <label for="archive-query">Поиск по тексту документов</label>
   <div class="find-row">
     <input id="archive-query" type="search" name="q" value="{{ query }}" required maxlength="200" placeholder="Например, осмотр КНС-3" aria-describedby="search-hint{% if search_error %} search-error{% endif %}" {% if search_error %}aria-invalid="true"{% endif %}>
-    <button class="primary">Найти</button>
+    <button class="primary"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#search"/></svg>Найти</button>
   </div>
   <p id="search-hint">По словам, смыслу и обозначениям в последних версиях ваших файлов.</p>
   {% if search_error %}<p role="alert" id="search-error">{{ search_error }}</p>{% endif %}

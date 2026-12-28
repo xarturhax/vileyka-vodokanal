@@ -5,10 +5,10 @@ from accounts.views import require_group
 
 
 @login_required
-def home(request):
+def workspace(request, *, template="staff_portal/home.html"):
     if request.user.is_staff and request.user.groups.filter(name="Администраторы").exists():
         return redirect("admin:index")
     denied = require_group(request, "Сотрудники")
     if denied is not None:
         return denied
-    return render(request, "staff_portal/home.html")
+    return render(request, template)

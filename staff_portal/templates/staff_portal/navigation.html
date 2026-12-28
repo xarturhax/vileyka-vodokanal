@@ -1,0 +1,20 @@
+{% load static %}
+{% with page=request.resolver_match.url_name %}
+<nav aria-label="Основная навигация">
+  <a href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#map"/></svg>Карта сети</a>
+  <a href="{% url 'objects' %}" {% if page == 'objects' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#objects"/></svg>Объекты</a>
+  <a href="{% url 'works' %}" {% if page == 'works' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#work"/></svg>Работы</a>
+  <a href="{% url 'documents:archive' %}" {% if request.resolver_match.namespace == 'documents' or page == 'document_search' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#docs"/></svg>Документы</a>
+</nav>
+{% endwith %}
+<button type="button" class="link ask" data-open="assistant" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#ai"/></svg>Ассистент</button>
+<div class="identity">
+  <span aria-hidden="true">{{ user.get_full_name|default:user.username|first|upper }}</span>
+  <div>{{ user.get_full_name|default:user.username }}<small>Сотрудник</small></div>
+</div>
+<dialog id="assistant" aria-labelledby="assistant-title">
+  <div class="row"><h2 id="assistant-title">Ассистент</h2>{% include "close.html" %}</div>
+  <p class="state">В разработке</p>
+  <p>Ответы по документам пока недоступны. В личном архиве уже можно найти фрагмент по словам, обозначениям или смыслу и открыть источник.</p>
+  <a class="primary" href="{% url 'documents:archive' %}#archive-query"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#search"/></svg>Искать в документах</a>
+</dialog>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Объявления · Вилейский водоканал{% endblock %}
+{% block content %}
+<div class="wrap page reading">
+  <a class="crumb" href="{% url 'home' %}">Жителям</a>
+  <h1>Объявления о работах</h1>
+  {% include "public_portal/notice_state.html" %}
+  <a class="action" href="{% url 'home' %}#address"><svg class="icon" aria-hidden="true"><use href="{% static 'contour/icons.svg' %}#pin"/></svg>Перейти к проверке адреса</a>
+</div>
+{% endblock %}

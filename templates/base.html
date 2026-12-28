@@ -9,9 +9,17 @@
   <link rel="stylesheet" href="{% static 'contour/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'contour/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'contour/portal.css' %}">
+  {% if portal == 'staff' %}
+    <link rel="stylesheet" href="{% static 'contour/workspace.css' %}">
+    <script defer src="{% static 'contour/workspace.js' %}"></script>
+  {% else %}
+    <link rel="stylesheet" href="{% static 'contour/resident.css' %}">
+    <script defer src="{% static 'contour/resident.js' %}"></script>
+  {% endif %}
+  <script defer src="{% static 'contour/dialog.js' %}"></script>
   {% block styles %}{% endblock %}
 </head>
-<body>
+<body class="{{ portal }}{% if portal == 'staff' and request.resolver_match.url_name == 'home' %} map-page{% endif %}">
   <a class="skip" href="#main">К содержанию</a>
   <header>
     <div class="wrap bar">
@@ -19,26 +27,19 @@
         <img src="{% static 'contour/mark.svg' %}" alt="" width="44" height="44">
         <span>Вилейский<br>водоканал</span>
       </a>
-      <nav aria-label="Основная навигация">
-        {% if portal == 'public' %}
-          <a href="{% url 'home' %}#services">Услуги</a>
-          <a href="{% url 'home' %}#notices">Объявления</a>
-          {% if user.is_authenticated %}
-            <a href="{% url 'account' %}">Мой профиль</a>
-          {% endif %}
-        {% else %}
-          {% if user.is_authenticated and not user.is_staff %}
-            <a href="{% url 'home' %}">Рабочее место</a>
-            <a href="{% url 'documents:archive' %}">Документы</a>
-          {% else %}<span>Служебный портал</span>{% endif %}
-        {% endif %}
-      </nav>
+      {% if portal == 'public' %}
+        {% include "public_portal/navigation.html" %}
+      {% elif user.is_authenticated and not user.is_staff %}
+        {% include "staff_portal/navigation.html" %}
+      {% else %}
+        <span class="muted">Служебный портал</span>
+      {% endif %}
       {% if user.is_authenticated %}
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button class="link">Выйти</button>
         </form>
-      {% elif request.resolver_match.url_name != 'login' %}
+      {% elif portal == 'public' and request.resolver_match.url_name != 'login' %}
         <a class="link" href="{% url 'login' %}">Войти</a>
       {% endif %}
     </div>
