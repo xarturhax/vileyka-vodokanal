@@ -7,15 +7,20 @@ x-app: &app
 
 services:
   db:
-    image: postgres:17-bookworm
+    build:
+      context: .
+      dockerfile: docker/postgres.Dockerfile
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init_env.py}
       CORE_OWNER_PASSWORD: ${CORE_OWNER_PASSWORD:?Required}
       CITIZENS_OWNER_PASSWORD: ${CITIZENS_OWNER_PASSWORD:?Required}
+      WORKER_PASSWORD: ${WORKER_PASSWORD:?Run scripts/init_env.py}
       STAFF_WEB_PASSWORD: ${STAFF_WEB_PASSWORD:?Required}
       PUBLIC_WEB_PASSWORD: ${PUBLIC_WEB_PASSWORD:?Required}
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./docker/vector.sql:/docker-entrypoint-initdb.d/vector.sql:ro
+      - ./docker/worker.sql:/docker-entrypoint-initdb.d/worker.sql:ro
       - ./docker/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
     networks: [staff_net, public_net]
     healthcheck:
@@ -50,8 +55,28 @@ services:
       WEB_PASSWORD: ${STAFF_WEB_PASSWORD:?Required}
       DJANGO_SECRET_KEY: ${STAFF_SECRET_KEY:?Required}
       LOCAL_HTTP: "1"
+    volumes: ["originals:/data/originals", "./artifacts/e5:/models:ro"]
     ports: ["127.0.0.1:8001:8000"]
     networks: [staff_net]
+
+  worker:
+    <<: *app
+    command: ["python", "manage.py", "process_documents"]
+    depends_on:
+      migrate-staff:
+        condition: service_completed_successfully
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.worker
+      WORKER_PASSWORD: ${WORKER_PASSWORD:?Required}
+    volumes: ["originals:/data/originals:ro", "./artifacts/e5:/models:ro"]
+    networks: [staff_net]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 1024m
+    cpus: 1
+    pids_limit: 24
+    restart: unless-stopped
 
   public:
     <<: *app
@@ -68,6 +93,7 @@ services:
 
 volumes:
   pgdata:
+  originals:
 
 networks:
   staff_net:

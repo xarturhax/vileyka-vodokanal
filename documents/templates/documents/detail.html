@@ -1,0 +1,38 @@
+{% extends "documents/layout.html" %}
+{% block title %}{{ version.document.title }} · Архив{% endblock %}
+{% block archive %}
+  <a href="{% url 'documents:archive' %}">Мои документы</a>
+  <h1>{{ version.document.title }}</h1>
+  <div class="desk preview">
+    <section>
+      <h2>Текст документа</h2>
+      <p class="{{ version.job.state }}" role="status">{{ version.job.get_state_display }}{% if version.job.message %}. {{ version.job.message }}{% endif %}</p>
+      {% if version.job.readable %}
+        {% for block in page %}
+          <div class="fragment" id="block-{{ block.position }}">
+            <a href="?page={{ page.number }}#block-{{ block.position }}">{{ block.locator }}</a>
+            <p>{{ block.text|default:"Текст на странице не найден." }}</p>
+          </div>
+        {% empty %}<p>Текстовых фрагментов нет.</p>{% endfor %}
+        {% include "documents/pages.html" %}
+      {% elif version.job.state != "failed" %}
+        <p data-status="{% url 'job_status' version.pk %}">Проверяем файл. После обработки здесь появится текст.</p>
+        <a class="refresh" href="{% url 'documents:detail' version.pk %}">Обновить статус</a>
+      {% endif %}
+    </section>
+    <aside>
+      <h2>Версия {{ version.number }}</h2>
+      <p>{{ version.filename }}<small>{{ version.size|filesizeformat }} · {{ version.created|date:"d.m.Y H:i" }}</small></p>
+      {% if version.job.readable %}
+        <a href="{% url 'documents:download' version.pk %}">Скачать оригинал</a>
+      {% endif %}
+      <a class="primary" href="{% url 'documents:revision' version.document_id %}">Загрузить новую версию</a>
+      <h2>История версий</h2>
+      {% for item in versions %}
+        <a class="version" href="{% url 'documents:detail' item.pk %}" {% if item.pk == version.pk %}aria-current="page"{% endif %}>
+          № {{ item.number }} · {{ item.created|date:"d.m.Y H:i" }}<small>{{ item.job.get_state_display }}</small>
+        </a>
+      {% endfor %}
+    </aside>
+  </div>
+{% endblock %}

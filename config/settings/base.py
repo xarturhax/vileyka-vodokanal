@@ -76,7 +76,16 @@ AUTH_PASSWORD_VALIDATORS = [
 OWNER_MODE = "OWNER_PASSWORD" in os.environ
 if OWNER_MODE and ("WEB_PASSWORD" in os.environ or "DJANGO_SECRET_KEY" in os.environ):
     raise ImproperlyConfigured("Разделите окружения веб-процесса и владельца БД.")
-SECRET_KEY = secrets.token_urlsafe(54) if OWNER_MODE else os.environ["DJANGO_SECRET_KEY"]
+WORKER_MODE = os.environ.get("DJANGO_SETTINGS_MODULE") == "config.settings.worker"
+if WORKER_MODE and (
+    OWNER_MODE or "WEB_PASSWORD" in os.environ or "DJANGO_SECRET_KEY" in os.environ
+):
+    raise ImproperlyConfigured("Обработчику не нужны секреты порталов.")
+SECRET_KEY = (
+    secrets.token_urlsafe(54) if OWNER_MODE or WORKER_MODE else os.environ["DJANGO_SECRET_KEY"]
+)
+ORIGINALS = Path("/data/originals")
+SEARCH_MODEL_DIR = Path(os.environ.get("SEARCH_MODEL_DIR", "/models"))
 if len(SECRET_KEY) < 50:
     raise ImproperlyConfigured("Требуется отдельный секрет профиля длиной от 50 символов.")
 
@@ -88,7 +97,13 @@ def database(name, web_role):
             "NAME": name,
             "HOST": os.environ.get("DB_HOST", "db"),
             "USER": f"{name}_owner" if OWNER_MODE else web_role,
-            "PASSWORD": os.environ["OWNER_PASSWORD" if OWNER_MODE else "WEB_PASSWORD"],
+            "PASSWORD": os.environ[
+                "WORKER_PASSWORD"
+                if WORKER_MODE
+                else "OWNER_PASSWORD"
+                if OWNER_MODE
+                else "WEB_PASSWORD"
+            ],
             "OPTIONS": {"connect_timeout": 5},
         }
     }

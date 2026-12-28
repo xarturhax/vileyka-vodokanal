@@ -14,6 +14,18 @@ class Command(BaseCommand):
         call_command("migrate", interactive=False)
         with transaction.atomic(), connection.cursor() as cursor:
             if settings.PORTAL == "staff":
+                cursor.execute("""
+                    GRANT SELECT, INSERT ON documents_document, documents_version, documents_job TO staff_web;
+                    GRANT SELECT ON documents_block TO staff_web;
+                    GRANT SELECT (id, kind, size, digest, filename) ON documents_version TO worker;
+                    GRANT SELECT ON documents_block TO worker;
+                    GRANT SELECT ON assistant_passage, assistant_embedding TO staff_web;
+                    GRANT SELECT, INSERT ON assistant_passage, assistant_embedding TO worker;
+                    GRANT SELECT, UPDATE (state, attempts, lease, expires, error, parser, updated)
+                        ON documents_job TO worker;
+                    GRANT INSERT, SELECT (id) ON documents_block TO worker;
+                    GRANT INSERT, SELECT (id) ON documents_event TO staff_web, worker;
+                """)
                 Group.objects.get_or_create(name="Сотрудники")
                 Group.objects.get_or_create(name="Администраторы")
                 cursor.execute("GRANT SELECT ON django_admin_log, django_content_type TO staff_web")

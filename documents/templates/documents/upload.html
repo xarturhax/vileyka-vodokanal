@@ -1,0 +1,9 @@
+<form method="post" enctype="multipart/form-data" class="upload">
+  {% csrf_token %}
+  <label for="file">Выберите файл</label>
+  <input id="file" name="file" type="file" accept=".pdf,.docx,.txt" required aria-describedby="hint upload-error" {% if error %}aria-invalid="true"{% endif %}>
+  <p id="hint">PDF, DOCX или TXT в UTF-8 до 10 МиБ. Файл увидите только вы.</p>
+  <p id="upload-error" role="alert">{{ error }}</p>
+  <button class="primary">{% if target %}Добавить версию{% else %}Загрузить{% endif %}</button>
+  <span role="status"></span>
+</form>

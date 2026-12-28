@@ -1,0 +1,8 @@
+{% extends "documents/layout.html" %}
+{% block title %}Новая версия · {{ target.title }}{% endblock %}
+{% block archive %}
+  <a href="{% url 'documents:archive' %}">Мои документы</a>
+  <h1>Новая версия · {{ target.title }}</h1>
+  <p>Предыдущие версии и их тексты сохранятся.</p>
+  {% include "documents/upload.html" %}
+{% endblock %}

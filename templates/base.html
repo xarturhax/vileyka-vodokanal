@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="{% static 'contour/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'contour/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'contour/portal.css' %}">
+  {% block styles %}{% endblock %}
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -26,7 +27,10 @@
             <a href="{% url 'account' %}">Мой профиль</a>
           {% endif %}
         {% else %}
-          <span>Служебный портал</span>
+          {% if user.is_authenticated and not user.is_staff %}
+            <a href="{% url 'home' %}">Рабочее место</a>
+            <a href="{% url 'documents:archive' %}">Документы</a>
+          {% else %}<span>Служебный портал</span>{% endif %}
         {% endif %}
       </nav>
       {% if user.is_authenticated %}

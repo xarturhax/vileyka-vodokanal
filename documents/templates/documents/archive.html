@@ -1,0 +1,32 @@
+{% extends "documents/layout.html" %}
+{% block title %}Мои документы · Вилейский водоканал{% endblock %}
+{% block archive %}
+  <p class="label">Рабочее место / Архив</p>
+  <h1>Мои документы</h1>
+  {% include "assistant/form.html" %}
+  <div class="desk">
+    <section>
+      <h2>Последние версии <span class="count">{{ page.paginator.count }}</span></h2>
+      {% if page %}
+        <table aria-label="Последние версии документов">
+          <thead><tr><th scope="col">Документ</th><th scope="col">Обработка</th><th scope="col">Загружен</th></tr></thead>
+          <tbody>
+          {% for item in page %}
+            <tr>
+              <th scope="row"><a href="{% url 'documents:detail' item.pk %}">{{ item.document.title }}</a>
+                <small>{{ item.kind|upper }} · {{ item.size|filesizeformat }} · Версия {{ item.number }}</small>
+              </th>
+              <td class="{{ item.job.state }}">{{ item.job.get_state_display }}</td>
+              <td>{{ item.created|date:"d.m.Y H:i" }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% include "documents/pages.html" %}
+      {% else %}
+        <p>Пока нет документов. Загрузите файл, чтобы просмотреть текст и сохранить оригинал.</p>
+      {% endif %}
+    </section>
+    <aside><h2>Новый документ</h2>{% include "documents/upload.html" %}</aside>
+  </div>
+{% endblock %}

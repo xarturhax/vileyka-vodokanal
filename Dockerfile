@@ -9,6 +9,9 @@ RUN --mount=type=bind,source=docker/wheels,target=/wheels \
     pip install --disable-pip-version-check --timeout 180 --no-cache-dir \
     --find-links=/wheels --require-hashes -r requirements.txt
 COPY manage.py pyproject.toml ./
+RUN install -d -m 700 -o 10001 -g 10001 /data/originals && python -c "import ctypes; ctypes.CDLL('libseccomp.so.2')"
+COPY documents documents
+COPY assistant assistant
 COPY accounts accounts
 COPY config config
 COPY staff_portal staff_portal
@@ -18,5 +21,5 @@ COPY static static
 COPY scripts scripts
 COPY tests tests
 USER 10001:10001
-ENV RUFF_NO_CACHE=true
+ENV RUFF_NO_CACHE=true OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000", "--noreload", "--nostatic"]

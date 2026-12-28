@@ -3,6 +3,8 @@ from functools import partial
 from django.urls import include, path
 
 from accounts.views import error_page
+from assistant.views import results
+from documents.views import job_status
 
 from . import views
 from .admin import site
@@ -10,6 +12,9 @@ from .admin import site
 urlpatterns = [
     path("", include("accounts.urls")),
     path("", views.home, name="home"),
+    path("jobs/<uuid:pk>/", job_status, name="job_status"),
+    path("documents/search/", results, name="document_search"),
+    path("documents/", include("documents.urls")),
     path("admin/", site.urls),
 ]
 

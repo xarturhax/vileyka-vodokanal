@@ -12,6 +12,17 @@ def generate():
 
 
 if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:] == ["--add-worker"]:
+        path = ROOT / ".env"
+        if not any(
+            line.strip().startswith("WORKER_PASSWORD=")
+            for line in path.read_text(encoding="utf-8").splitlines()
+        ):
+            with path.open("a", encoding="utf-8") as file:
+                file.write(f"\nWORKER_PASSWORD={secrets.token_urlsafe(54)}\n")
+        sys.exit(0)
     try:
         with (ROOT / ".env").open("x", encoding="utf-8") as file:
             for name, value in generate().items():

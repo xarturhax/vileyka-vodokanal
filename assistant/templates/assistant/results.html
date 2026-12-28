@@ -1,0 +1,34 @@
+{% extends "documents/layout.html" %}
+{% block title %}Поиск по архиву · Вилейский водоканал{% endblock %}
+{% block archive %}
+  <a href="{% url 'documents:archive' %}">Мои документы</a>
+  <h1>Поиск по архиву</h1>
+  {% include "assistant/form.html" with search_error=error %}
+  {% if submitted and not error %}
+    <div class="found" role="status">
+      {% for notice in notices %}<p class="partial">{{ notice }}</p>{% endfor %}
+      {% if hits %}
+        <h2>Фрагменты <span class="count">{{ hits|length }}</span></h2>
+      {% else %}
+        <h2>Совпадений пока нет</h2>
+        <p>Проверьте обозначение, попробуйте другие слова или убедитесь, что обработка файла завершена.</p>
+      {% endif %}
+    </div>
+    {% if hits %}
+      <ol class="matches">
+        {% for hit in hits %}
+          <li>
+            <div class="source">
+              <a href="{{ hit.url }}">{{ hit.caption }} · {{ hit.locator }}</a>
+              <small>Версия {{ hit.number }}</small>
+            </div>
+            <div>
+              <div class="match-kind">{% if hit.lexical and hit.semantic %}По тексту и смыслу{% elif hit.lexical %}По тексту{% else %}По смыслу{% endif %}</div>
+              <p>{{ hit.excerpt }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  {% endif %}
+{% endblock %}

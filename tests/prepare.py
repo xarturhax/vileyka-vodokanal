@@ -21,6 +21,13 @@ def main():
         if cursor.fetchone() != (db, f"{db}_owner") or User.objects.exists():
             raise RuntimeError("Expected a fresh database for this profile.")
         tables = connection.introspection.table_names()
+        if any(name.startswith("documents_") for name in tables) != (settings.PORTAL == "staff"):
+            raise RuntimeError("Wrong document migration set")
+        if any(name.startswith("assistant_") for name in tables) != (settings.PORTAL == "staff"):
+            raise RuntimeError("Wrong search migration set")
+        cursor.execute("SELECT EXISTS(SELECT FROM pg_extension WHERE extname='vector')")
+        if cursor.fetchone() != (settings.PORTAL == "staff",):
+            raise RuntimeError("pgvector belongs only in core")
         if ("django_admin_log" in tables) != (settings.PORTAL == "staff"):
             raise RuntimeError("Wrong migration set")
         cursor.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='catalog_reader'")
@@ -31,6 +38,7 @@ def main():
     with patch("accounts.management.commands.create_account.getpass", return_value=password):
         call_command("create_account", "testperson")
         if settings.PORTAL == "staff":
+            call_command("create_account", "second")
             call_command("create_account", "operator", administrator=True)
     User.objects.create_user(username="inactive", password=password, is_active=False)
     User.objects.create_user(username="unassigned", password=password)

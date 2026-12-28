@@ -4,6 +4,10 @@
 !docker/wheels/*.whl
 !manage.py
 !pyproject.toml
+!documents/
+!documents/**
+!assistant/
+!assistant/**
 !accounts/
 !accounts/**
 !config/

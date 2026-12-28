@@ -3,3 +3,10 @@ psycopg[binary]>=3.2,<4
 whitenoise>=6.9,<7
 ruff>=0.12,<1
 tzdata
+pgvector>=0.4,<1
+numpy>=2,<3
+onnxruntime>=1.23,<1.25
+sentencepiece>=0.2.1,<0.3
+pypdf>=7.4.2,<8
+defusedxml>=0.7.1,<1
+pyseccomp==0.1.2 ; sys_platform == 'linux'

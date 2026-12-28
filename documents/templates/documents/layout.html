@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'contour/documents.css' %}">
+  <script defer src="{% static 'contour/documents.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div class="wrap page archive">
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  {% block archive %}{% endblock %}
+</div>
+{% endblock %}
